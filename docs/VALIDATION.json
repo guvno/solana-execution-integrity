@@ -12,6 +12,19 @@
     "snapshot_sha256": "c77ed8f7809f89f9a159159bf17e4aa6c8fc9bffe377b28f83c957a4d5d3fb2b"
   },
   "review_date": "2026-12-12",
+  "secondary_validation": {
+    "source_commit": "94778715f4a88468330fcabc68cdce4eeb433bbb",
+    "environment": {
+      "machine": "aarch64",
+      "python": "3.12.3",
+      "sqlite": "3.45.1",
+      "system": "Linux"
+    },
+    "unittest": {"passed": 96, "failed": 0, "skipped": 0},
+    "verified_artifacts": 12,
+    "snapshot_match": true,
+    "publication_check": {"files": 20, "revisions": 1, "findings": 0}
+  },
   "sha256": {
     "docs/ci-checks.example.yml": "a41d0a2d79a18b73afc024e1871dd1cb40075d0ea184ea952d2a03bbc82128d7",
     "execution_integrity/__init__.py": "fb0a60482762888e3257d70bb6dc36043a13bbd080d4e5ca872b8f45109c5360",

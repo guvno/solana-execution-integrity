@@ -16,6 +16,12 @@ third-party certification or a commercial penetration test.
 
 Environment: Linux x86_64, Python 3.12.16, SQLite 3.53.1.
 
+A second run used Linux aarch64, Python 3.12.3, and SQLite 3.45.1. The same 96
+tests passed without skips or failures. The 12 recorded artifact hashes and
+the lifecycle snapshot fingerprint matched. That run tested source commit
+`94778715f4a88468330fcabc68cdce4eeb433bbb`; this later documentation update does
+not change those executable artifacts.
+
 | Check | Result |
 | --- | --- |
 | Standard-library test suite | 96 tests passed; no skips or failures. |
@@ -92,5 +98,5 @@ proof, distributed lock, transaction sender, or automatic retry mechanism.
 Duplicate prevention needs a stable intent identifier and one shared local
 database. A committed claim can remain blocked without a known send outcome.
 
-Only Linux was exercised in this local review. Cross-platform filesystem,
+Only Linux was exercised in these runs. Cross-platform filesystem,
 database locking, and special-file behaviour require separate validation.
