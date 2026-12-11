@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {"op": "register", "intent_id": "demo:intent-a", "message": "synthetic:payload-a", "last_valid_block_height": 120},
+    {"op": "register", "intent_id": "demo:intent-b", "message": "synthetic:payload-b", "last_valid_block_height": 120},
+    {"op": "claim", "intent_id": "demo:intent-a", "transaction_id": "demo:tx-a", "message": "synthetic:payload-a", "observed_block_height": 100},
+    {"op": "claim", "intent_id": "demo:intent-a", "transaction_id": "demo:tx-a", "message": "synthetic:payload-a", "observed_block_height": 100},
+    {"op": "claim", "intent_id": "demo:intent-b", "transaction_id": "demo:tx-b", "message": "synthetic:payload-b", "observed_block_height": 100},
+    {"op": "observe", "event_id": "demo:event-a1", "transaction_id": "demo:tx-a", "commitment": "processed", "slot": 101, "success": true},
+    {"op": "observe", "event_id": "demo:event-a2", "transaction_id": "demo:tx-a", "commitment": "finalized", "slot": 101, "success": true},
+    {"op": "observe", "event_id": "demo:event-a3", "transaction_id": "demo:tx-a", "commitment": "processed", "slot": 100, "success": false},
+    {"op": "observe", "event_id": "demo:event-a2", "transaction_id": "demo:tx-a", "commitment": "finalized", "slot": 101, "success": true},
+    {"op": "observe", "event_id": "demo:event-b1", "transaction_id": "demo:tx-b", "commitment": "confirmed", "slot": 111, "success": true},
+    {"op": "observe", "event_id": "demo:event-b2", "transaction_id": "demo:tx-b", "commitment": "confirmed", "slot": 112, "success": false}
+  ]
+}

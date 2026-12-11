@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "kind": "local synthetic model validation",
+  "lifecycle": {
+    "applied_operations": 9,
+    "commands_processed": 11,
+    "snapshot_sha256": "c77ed8f7809f89f9a159159bf17e4aa6c8fc9bffe377b28f83c957a4d5d3fb2b"
+  },
+  "review_date": "2026-12-12",
+  "sha256": {
+    "docs/ci-checks.example.yml": "a41d0a2d79a18b73afc024e1871dd1cb40075d0ea184ea952d2a03bbc82128d7",
+    "execution_integrity/__init__.py": "fb0a60482762888e3257d70bb6dc36043a13bbd080d4e5ca872b8f45109c5360",
+    "execution_integrity/__main__.py": "8a39993961df7f389d35f0ae2b387d5be2c66bafa13229f740a976b502729d4e",
+    "execution_integrity/journal.py": "7fba5f44ab17ec8be3dc056c802c9fdae1c0a0f201135646cb37a48749a269f4",
+    "execution_integrity/observations.py": "0022d982a88a01bb344a1abf75d7a76051d08433f6a759bde2f052da72dc3397",
+    "execution_integrity/replay.py": "157a2b8bd02a907896ce6e5161216510b4843b487717c776e636b49ff00f3c79",
+    "fixtures/lifecycle.json": "d5c2bbf0b64c665b197510c6817845d4fc81dda113eac59bfc9337806d4ce81e",
+    "scripts/check_publication.py": "4a81098f767b8ca696c6f98caf13434c8653f336562529e6b2b194784c1b0c70",
+    "tests/test_journal.py": "dbc3f526edbaa78534a789b3edcd66eb1db456953bc229433e284d4dedcf935a",
+    "tests/test_observations.py": "b994bb9795add7d64230bd60985a38d72fd5c481e9bbe135b1b38b9ad22d6300",
+    "tests/test_publication.py": "f73723fd26ed27ae888cac0630fb4c2127a4f315b257a2f049d40d8a70ae2af8",
+    "tests/test_replay.py": "b5ad9058c9470a4e76f91cb1b56f4f22fea627e4a2d7060f3279304f303a7b39"
+  },
+  "timezone": "Asia/Seoul",
+  "unittest": {
+    "failed": 0,
+    "passed": 96,
+    "skipped": 0
+  }
+}
