@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "lifecycle": {
+      "applied_operations": 9,
+      "commands_processed": 11,
+      "snapshot_sha256": "c77ed8f7809f89f9a159159bf17e4aa6c8fc9bffe377b28f83c957a4d5d3fb2b"
+    },
+    "orders": 360,
+    "policies": {
+      "journal": {
+        "a_failure": 0,
+        "a_finalized_success": 360,
+        "b_failure": 0,
+        "b_reconciliation": 360,
+        "b_success": 0
+      },
+      "last_arrival": {
+        "a_failure": 90,
+        "a_finalized_success": 180,
+        "b_failure": 180,
+        "b_reconciliation": 0,
+        "b_success": 180
+      },
+      "strongest_last_tie": {
+        "a_failure": 0,
+        "a_finalized_success": 360,
+        "b_failure": 180,
+        "b_reconciliation": 0,
+        "b_success": 180
+      }
+    },
+    "status_window_sha256": "3df4f2a8ff7834c02f4b9040adcdd9f679c3d837ffcbfb281180488821188fa7"
+  },
+  "sha256": {
+    "docs/ci-checks.example.yml": "3bb663c37ae0734495e2161216b760c6578f869bf1626cc7d9a1c88774934aa0",
+    "execution_integrity/__init__.py": "fb0a60482762888e3257d70bb6dc36043a13bbd080d4e5ca872b8f45109c5360",
+    "execution_integrity/__main__.py": "8a39993961df7f389d35f0ae2b387d5be2c66bafa13229f740a976b502729d4e",
+    "execution_integrity/journal.py": "cc2dad6ec9a72c972d6dc89748872bfc9636af223574e461215b26d57357d94b",
+    "execution_integrity/observations.py": "0022d982a88a01bb344a1abf75d7a76051d08433f6a759bde2f052da72dc3397",
+    "execution_integrity/replay.py": "68d314098b59cde1a7f212a9bf3477b8939edbd6f7474e7fe3b2caf24b950936",
+    "fixtures/expired.json": "666336b8c516dcb82167d4763e3d1ef38543d9d0dd317fa1fe66738a2928e6bf",
+    "fixtures/lifecycle.json": "d5c2bbf0b64c665b197510c6817845d4fc81dda113eac59bfc9337806d4ce81e",
+    "fixtures/status-window.json": "e5d94c4081b11f6d1dc1a60a3be9cdd57fec9d5b08a5a560aa9df4a5805a96ce",
+    "scripts/__init__.py": "d7f5ccb45f439a1f19eaa08d47c4f558335ace5a3fb6312aecf6f0c680330c8d",
+    "scripts/check_publication.py": "4a81098f767b8ca696c6f98caf13434c8653f336562529e6b2b194784c1b0c70",
+    "scripts/study.py": "efa1d0f5991b8f65ee1a8f0630b2ab69abf7ea1b62ad1578cde3b8a5bda3de4e",
+    "scripts/verify.py": "2c1c9b106177473bb81a270b4240767850cd61af16387339c71ac90b0ca0b9ef",
+    "tests/test_journal.py": "dbc3f526edbaa78534a789b3edcd66eb1db456953bc229433e284d4dedcf935a",
+    "tests/test_observations.py": "b994bb9795add7d64230bd60985a38d72fd5c481e9bbe135b1b38b9ad22d6300",
+    "tests/test_publication.py": "f73723fd26ed27ae888cac0630fb4c2127a4f315b257a2f049d40d8a70ae2af8",
+    "tests/test_replay.py": "b5ad9058c9470a4e76f91cb1b56f4f22fea627e4a2d7060f3279304f303a7b39",
+    "tests/test_status.py": "d4e17b7b4ce3c758ec96517814e1205f914a190c4ed6c9c72bccc83eee2c3545",
+    "tests/test_study.py": "8e8ae1771fa6a3fa5dbdc17a39d12aa5329984eee5a17105a9168e856170d717"
+  }
+}

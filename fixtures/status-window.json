@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {"op": "register", "intent_id": "demo:pending", "message": "synthetic:pending", "last_valid_block_height": 120},
+    {"op": "claim", "intent_id": "demo:pending", "transaction_id": "demo:tx-pending", "message": "synthetic:pending", "observed_block_height": 120},
+    {"op": "status", "transaction_id": "demo:tx-pending", "event_id": null, "value": null},
+    {"op": "register", "intent_id": "demo:reported", "message": "synthetic:reported", "last_valid_block_height": 120},
+    {"op": "claim", "intent_id": "demo:reported", "transaction_id": "demo:tx-reported", "message": "synthetic:reported", "observed_block_height": 120},
+    {"op": "status", "transaction_id": "demo:tx-reported", "event_id": "demo:early", "value": {"slot": 901, "confirmationStatus": "processed", "err": null}},
+    {"op": "status", "transaction_id": "demo:tx-reported", "event_id": "demo:final", "value": {"slot": 902, "confirmationStatus": "finalized", "err": "synthetic:failure"}},
+    {"op": "status", "transaction_id": "demo:tx-reported", "event_id": null, "value": null},
+    {"op": "status", "transaction_id": "demo:tx-reported", "event_id": "demo:late", "value": {"slot": 901, "confirmationStatus": "confirmed", "err": null}}
+  ]
+}

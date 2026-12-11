@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {"op": "register", "intent_id": "demo:pending", "message": "synthetic:pending", "last_valid_block_height": 120},
+    {"op": "claim", "intent_id": "demo:pending", "transaction_id": "demo:tx-pending", "message": "synthetic:pending", "observed_block_height": 121}
+  ]
+}

@@ -17,6 +17,7 @@ _FIELDS = {
     "register": {"op", "intent_id", "message", "last_valid_block_height"},
     "claim": {"op", "intent_id", "transaction_id", "message", "observed_block_height"},
     "observe": {"op", "event_id", "transaction_id", "commitment", "slot", "success"},
+    "status": {"op", "event_id", "transaction_id", "value"},
 }
 
 
@@ -46,6 +47,25 @@ def load_fixture(path: str | Path) -> dict:
     except (ValueError, UnicodeError, RecursionError) as error:
         raise IntegrityError("fixture must be bounded, valid UTF-8 JSON without duplicate keys") from error
     return fixture
+
+
+def _apply_status(journal: Journal, transaction_id: str, event_id: str | None, value: dict | None) -> bool:
+    """Translate one synthetic status item into the same evidence used by observe."""
+    if value is None:
+        if event_id is not None:
+            raise IntegrityError("an empty status has no event_id")
+        journal.require_claim(transaction_id)
+        return False
+    if type(value) is not dict or set(value) != {"slot", "confirmationStatus", "err"}:
+        raise IntegrityError("status requires slot, confirmationStatus and err")
+    if event_id is None:
+        raise IntegrityError("a reported status requires an event_id")
+    if value["err"] not in (None, "synthetic:failure"):
+        raise IntegrityError("status err must be null or synthetic:failure")
+    return journal.observe(Observation(
+        event_id=event_id, transaction_id=transaction_id,
+        commitment=value["confirmationStatus"], slot=value["slot"], success=value["err"] is None,
+    ))
 
 
 def replay(fixture: dict) -> dict:
@@ -78,6 +98,8 @@ def replay(fixture: dict) -> dict:
                 changed = journal.register(**arguments)
             elif operation == "claim":
                 changed = journal.claim(**arguments)
+            elif operation == "status":
+                changed = _apply_status(journal, **arguments)
             else:
                 changed = journal.observe(Observation(**arguments))
             applied_operations += int(changed)

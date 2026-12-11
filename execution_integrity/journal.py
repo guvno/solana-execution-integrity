@@ -149,6 +149,20 @@ class Journal:
                 raise IntegrityError("transaction_id is already bound to another intent") from error
         return True
 
+    @staticmethod
+    def _require_claim(connection: sqlite3.Connection, transaction_id: str) -> None:
+        row = connection.execute(
+            "SELECT 1 FROM intents WHERE transaction_id=?", (transaction_id,)
+        ).fetchone()
+        if row is None:
+            raise IntegrityError("observation must refer to a claimed transaction")
+
+    def require_claim(self, transaction_id: str) -> None:
+        """Check the subject of an empty poll without creating an observation."""
+        validate_identifier(transaction_id, "transaction_id")
+        with self._connection() as connection:
+            self._require_claim(connection, transaction_id)
+
     def observe(self, observation: Observation) -> bool:
         if type(observation) is not Observation:
             raise IntegrityError("observation must be an Observation value")
@@ -169,10 +183,7 @@ class Journal:
                 if tuple(previous) != values:
                     raise IntegrityError("event_id is already bound to different evidence")
                 return False
-            if connection.execute(
-                "SELECT 1 FROM intents WHERE transaction_id=?", (observation.transaction_id,)
-            ).fetchone() is None:
-                raise IntegrityError("observation must refer to a claimed transaction")
+            self._require_claim(connection, observation.transaction_id)
             connection.execute("INSERT INTO observations VALUES(?,?,?,?,?)", values)
         return True
 

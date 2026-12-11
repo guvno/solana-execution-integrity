@@ -1,8 +1,45 @@
-# Initial Review
+# Review and validation
+
+## Follow-up validation
+
+On 2026-12-12 (Asia/Seoul), two local Linux ARM64 runs used the same
+[19 recorded artifacts](RESULTS.json). Each run invoked
+`python3 -m scripts.verify` with the indicated interpreter.
+
+| Python | SQLite | Tests passed | Skipped | Orders matched | SHA-256 matches |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 3.11.15 | 3.50.4 | 109 | 0 | 360 | 19 |
+| 3.12.3 | 3.45.1 | 109 | 0 | 360 | 19 |
+
+Both runs reproduced the [policy comparison](../RESEARCH.md) and the
+original lifecycle fingerprint. The additional 13 tests cover synthetic
+status handling and the design of the ordering experiment. The x86_64 results
+below apply only to the initial revision. No hosted CI result is claimed.
+
+### Regression evidence
+
+| Case | Earlier behavior or comparison | Current check |
+| --- | --- | --- |
+| Empty status vs reported failure | The initial CLI rejected the new `status` command as unknown. | [Replay both cases](../fixtures/status-window.json) and check the distinct outcomes in [test_status.py](../tests/test_status.py). |
+| Inclusive expiry boundary | The original journal already rejected expired claims. | The [expired example](../fixtures/expired.json) changes only the height of the first claim and expects exit code 2. |
+| Delayed and conflicting reports | Two comparison policies can change their answer when input order changes. | [test_study.py](../tests/test_study.py) checks the counterexamples. The full CLI experiment compares all 360 orders. |
+
+The fixture, code, tests and template hashes in [RESULTS.json](RESULTS.json)
+identify the material used for this follow-up. To update the record after
+a change, inspect the output of `python3 -m scripts.study` and the mapping
+returned by `scripts.verify.artifact_hashes()`. Review any difference before
+updating the corresponding fields and rerunning the verifier.
+
+## Initial review
+
+The remaining sections preserve the initial review. Its 96-test counts,
+12 hashes and [validation record](VALIDATION.json) apply to the original
+source revision. The current experiment retains that lifecycle result as a
+compatibility check.
 
 Review date: 2026-12-12 (Asia/Seoul).
 
-## Scope and method
+### Scope and method
 
 This review covers the initial, independently written reference model, its
 synthetic fixture, tests, documentation, publication checker, and CI template.
@@ -12,15 +49,15 @@ The implementation used AI assistance. Separate AI review and test passes
 checked the authoring pass. This is a recorded source review, not independent
 third-party certification or a commercial penetration test.
 
-## Measured local results
+### Measured local results
 
 Environment: Linux x86_64, Python 3.12.16, SQLite 3.53.1.
 
 A second run used Linux aarch64, Python 3.12.3, and SQLite 3.45.1. The same 96
 tests passed without skips or failures. The 12 recorded artifact hashes and
 the lifecycle snapshot fingerprint matched. That run tested source commit
-`94778715f4a88468330fcabc68cdce4eeb433bbb`; this later documentation update does
-not change those executable artifacts.
+`94778715f4a88468330fcabc68cdce4eeb433bbb`. The initial documentation
+update at `02439a3` left those executable artifacts unchanged.
 
 | Check | Result |
 | --- | --- |
@@ -41,12 +78,10 @@ The concurrency tests use eight independent connections. Fault tests stop a
 child process before a database commit and after a committed claim. These tests
 do not emulate a physical power failure or a blockchain submission.
 
-A prepared CI template targets Python 3.11, 3.12, and 3.13. The upload credential
-lacks workflow-write permission, so the template is stored as documentation
-and does not run. No GitHub Actions pass or Python 3.11/3.13 result is claimed.
-The table above reports the measured local run only.
+The initial CI template targeted Python 3.11, 3.12, and 3.13. The initial
+review exercised only Python 3.12 locally.
 
-## Issues found and fixed before the first commit
+### Issues found and fixed before the first commit
 
 | ID | Finding | Change and evidence |
 | --- | --- | --- |
@@ -57,7 +92,7 @@ The table above reports the measured local run only.
 These are findings in this new local model and its review tooling. They are not
 CVEs or claims about another project.
 
-## Privacy and provenance review
+### Privacy and provenance review
 
 All supplied identifiers, payloads, and fixture events were created for this
 repository. No private repository, commit history, transaction log, strategy,
@@ -74,9 +109,10 @@ Source review found no trading rules or operational details to remove. Pattern
 checks cannot prove the absence of confidential meaning. Review new changes
 and their history before any later publication.
 
-## Reproduce
+### Reproduce the initial review
 
-Run from a checkout with Git installed:
+Run these commands from a Git checkout of `02439a3` to reproduce the initial
+96-test suite. For the current revision use `python3 -m scripts.verify`.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -89,7 +125,7 @@ python3 scripts/check_publication.py --history
 artifacts, test files, fixture, and workflow template. The recorded local test result
 applies to those bytes. Future edits require a new run.
 
-## Remaining limits
+### Remaining limits
 
 No unresolved blocker was found for this offline model under the documented
 trust assumptions. That conclusion does not establish production readiness.

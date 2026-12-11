@@ -8,6 +8,31 @@ The project uses Python and SQLite from the standard library. All supplied data
 is synthetic. It does not connect to Solana, hold keys, sign transactions, or
 place trades.
 
+## Research result
+
+**360 arrival orders, one replay result.** A single fixture contains a delayed
+failure, a repeated success and two conflicting reports. Keeping the last
+arrival reports failure for A in 90 orders. Even when stronger reports take
+priority, breaking ties by arrival gives B 180 successes and 180 failures.
+The journal preserves A's finalized success and leaves B unresolved in every
+order.
+
+[Read the experiment and comparison table](RESEARCH.md) ·
+[Inspect the input](fixtures/lifecycle.json) ·
+[Check the measured results](docs/RESULTS.json)
+
+From a full Git checkout, use Python 3.11 or later and Git to reproduce the
+tests, history check, 360 CLI replays and artifact hashes in one command.
+
+```sh
+python3 -m scripts.verify
+```
+
+For a quick example, run `python3 -m execution_integrity replay fixtures/lifecycle.json`.
+Expect 11 commands and 9 applied operations. The first transaction has
+`outcome: "success"`. The second has `outcome: null` and
+`needs_reconciliation: true`.
+
 ## What it tests
 
 | Question | Control in this model |
@@ -18,6 +43,7 @@ place trades.
 | Can a restart silently permit another attempt? | A committed claim stays claimed. There is no automatic reclaim. |
 | Can a late event replace stronger evidence? | The observation view uses the strongest recorded commitment level. |
 | What if the strongest evidence disagrees? | The view requires reconciliation and exposes no trusted outcome. |
+| Does a missing status mean failure? | An empty poll adds no evidence. A reported execution error is separate. |
 | Can the same input be reviewed again? | A fixture can be replayed in a fresh temporary database. |
 
 These are local invariants. They do not establish exactly-once execution on a
@@ -31,6 +57,7 @@ the repository root:
 ```sh
 python3 -m unittest discover -s tests -v
 python3 -m execution_integrity replay fixtures/lifecycle.json
+python3 -m execution_integrity replay fixtures/status-window.json
 python3 scripts/check_publication.py
 ```
 
@@ -67,6 +94,23 @@ model does not guess what happened or reset the claim.
 The claim state and the observation result are separate. A successful or failed
 observation does not grant permission to create a second attempt.
 
+```mermaid
+flowchart TD
+    R[Registered intent] --> C{Claim checks pass?}
+    C -->|No| E[Reject without changing the intent]
+    C -->|Yes| D[Commit one local claim]
+    D --> P[Read status]
+    P -->|Empty poll| U[Keep current view]
+    P -->|Report| S[Collect strongest evidence]
+    S --> T{One distinct slot and outcome pair?}
+    T -->|Yes| O[Show reported success or failure]
+    T -->|No| X[Leave outcome unset for reconciliation]
+```
+
+The claim remains reserved in all three observation branches. See the
+[status and expiration examples](RESEARCH.md#experiment-2-missing-status-and-expiration)
+for the difference between an empty poll and a reported failure.
+
 ## Scope
 
 This repository models application bookkeeping around a Solana-style execution
@@ -94,7 +138,7 @@ before adapting any part of this code.
 | `execution_integrity/` | Journal, observation rules, and replay command. |
 | `tests/` | Local regression, concurrency, and recovery tests. |
 | `fixtures/` | Synthetic replay inputs. |
-| `scripts/check_publication.py` | Checks for selected publication hazards. |
+| `scripts/` | CLI experiments, reproducibility checks and publication hygiene. |
 | `docs/` | Design, trust boundaries, and review notes. |
 
 ## Origin and review
@@ -107,19 +151,18 @@ The repository makes no claim of a CVE, bug bounty award, external security
 certification, or mainnet vulnerability discovery. Test results apply to the
 version that was run and to the assumptions documented here.
 
-The [initial review](docs/REVIEW.md) records the test results, resolved findings,
-reviewed source hashes, and remaining limits.
+The [initial review](docs/REVIEW.md#initial-review) preserves the original results and
+resolved findings. The [current study](RESEARCH.md) adds two comparison
+policies, a complete ordering experiment and synthetic status examples.
 
 Maintained by [mondo](https://0xmondo.xyz/).
 
 ## CI template
 
 [The prepared workflow](docs/ci-checks.example.yml) targets Python 3.11, 3.12,
-and 3.13, uses pinned actions, and gives them read-only repository access. It
-is not active: the credential used to create this repository cannot write
-GitHub Actions workflows. No CI pass or untested Python-version result is
-claimed. A maintainer with workflow-write permission can review the template
-and place it at `.github/workflows/checks.yml` to enable it.
+and 3.13, uses pinned actions, and gives them read-only repository access.
+It runs the same verification command shown above. The template is inactive.
+The [measured runs](docs/REVIEW.md#follow-up-validation) were local.
 
 ## References
 

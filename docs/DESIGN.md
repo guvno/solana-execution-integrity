@@ -106,6 +106,40 @@ Equivalent evidence sets therefore produce the same view. A stronger evidence
 level can supersede a conflict at a weaker level. Authentication and source
 selection must happen outside this model.
 
+## Synthetic status input
+
+Version 1 accepts a `status` command alongside `register`, `claim` and
+`observe`. It represents one synthetic item from a status lookup. A caller
+supplies the synthetic transaction identifier separately. The fixture never
+contains a signature, RPC endpoint or full RPC envelope.
+
+```json
+{"op":"status","transaction_id":"demo:tx-pending","event_id":null,"value":null}
+```
+
+An empty lookup must name an existing claim and carry a null event identifier.
+It changes neither the journal nor the observation count. Repeating an empty
+lookup therefore cannot erase a prior result or permit another claim.
+
+```json
+{"op":"status","transaction_id":"demo:tx-pending","event_id":"demo:sample","value":{"slot":901,"confirmationStatus":"confirmed","err":null}}
+```
+
+A nonempty item requires an event identifier and exactly three fields.
+
+| Field | Accepted input | Mapping |
+| --- | --- | --- |
+| `slot` | Non-negative integer in the journal's range | Transaction slot |
+| `confirmationStatus` | `processed`, `confirmed` or `finalized` | Evidence level |
+| `err` | `null` or the literal `"synthetic:failure"` | Success or failure |
+
+The replay command maps the item to an ordinary `Observation`. Both input
+forms use the same event identity checks and database transaction. A missing
+level, unrecognized error or extra field falls outside this small projection
+and is rejected. Real responses can contain fields and variants outside
+this format. See the [field definitions](https://solana.com/docs/rpc/http/getsignaturestatuses)
+and [worked examples](../RESEARCH.md).
+
 ## Replay and test boundaries
 
 Replay applies a synthetic fixture to a fresh temporary journal. It lets a

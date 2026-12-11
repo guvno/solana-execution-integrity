@@ -40,6 +40,8 @@ tamper-evident audit log.
 | A process stops during a write | Database rollback for uncommitted changes. | The test environment does not reproduce every storage failure. |
 | A process stops after claiming | The committed claim persists. | The model may block work that was never sent. |
 | A delayed status arrives | Derive the view from the strongest recorded commitment. | The model does not authenticate commitment claims. |
+| A status lookup returns no item | Preserve the claim and all existing observations. | Missing information cannot resolve the send outcome. |
+| A slot is mistaken for a block height | The claim and status inputs use separate fields. | The caller must supply the right quantity in each field. |
 | Strongest-level evidence disagrees | Require reconciliation; expose no trusted slot or outcome. | No automatic resolution policy is supplied. |
 | An event identifier is reused with different content | Reject the conflicting record. | Separate identifiers can still carry false evidence from a trusted caller. |
 | An invalid type, bound, or identifier enters the API | Validate before mutation. | Input validation is not a substitute for access control. |
